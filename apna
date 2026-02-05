@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare Lite - Digital Mental Health Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                <span>MindCare Lite</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#features" class="nav-link">Features</a>
+                <div class="nav-auth" id="nav-auth">
+                    <button class="btn btn-outline" onclick="showLogin()">Login</button>
+                    <button class="btn btn-primary" onclick="showSignup()">Sign Up</button>
+                </div>
+                <div class="nav-user hidden" id="nav-user">
+                    <span class="user-greeting" id="user-greeting"></span>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Your Mental Health Companion</h1>
+                <p class="hero-subtitle">Simple, private, and supportive tools for emotional well-being. Track your mood, connect with community, and find peace of mind.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="showSignup()">Get Started</button>
+                    <button class="btn btn-outline btn-large" onclick="showMoodTracker()">Track Mood</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-brain hero-icon"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About MindCare Lite</h2>
+            <p>MindCare Lite is designed for students, young adults, and anyone seeking simple, affordable mental health support. Our platform works on any device and uses minimal data while maintaining your privacy.</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-heart-pulse"></i>
+                    <h3>Mood Tracking</h3>
+                    <p>Monitor your emotional well-being with our simple mood tracker</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Mood History</h3>
+                    <p>View your mood patterns and track your progress over time</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Support</h3>
+                    <p>Get instant support and stress-relief tips from our friendly chatbot</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Privacy First</h3>
+                    <p>Your data stays private and secure with our anonymous-friendly design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+            </form>
+            <p class="modal-link">Don't have an account? <a href="#" onclick="closeModal('loginModal'); showSignup();">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Join MindCare Lite</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required minlength="6">
+                    <small>Password must be at least 6 characters long</small>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+            </form>
+            <p class="modal-link">Already have an account? <a href="#" onclick="closeModal('signupModal'); showLogin();">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard hidden" id="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2 id="dashboardWelcome">Welcome back!</h2>
+                <p>How are you feeling today?</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card" onclick="showMoodTracker()">
+                    <i class="fas fa-heart-pulse"></i>
+                    <h3>Track Mood</h3>
+                    <p>Record how you're feeling</p>
+                </div>
+                <div class="dashboard-card" onclick="showMoodHistory()">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Mood History</h3>
+                    <p>View your mood patterns</p>
+                </div>
+                <div class="dashboard-card" onclick="toggleChatbot()">
+                    <i class="fas fa-robot"></i>
+                    <h3>Chat Support</h3>
+                    <p>Get instant support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mood Tracker -->
+    <div class="mood-tracker hidden" id="moodTracker">
+        <div class="container">
+            <div class="tracker-header">
+                <button class="btn btn-back" onclick="hideMoodTracker()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h2>How are you feeling?</h2>
+            </div>
+            <div class="mood-options">
+                <div class="mood-option" data-mood="happy" onclick="selectMood('happy', '😊')">
+                    <span class="mood-emoji">😊</span>
+                    <span class="mood-label">Happy</span>
+                </div>
+                <div class="mood-option" data-mood="calm" onclick="selectMood('calm', '😌')">
+                    <span class="mood-emoji">😌</span>
+                    <span class="mood-label">Calm</span>
+                </div>
+                <div class="mood-option" data-mood="neutral" onclick="selectMood('neutral', '😐')">
+                    <span class="mood-emoji">😐</span>
+                    <span class="mood-label">Neutral</span>
+                </div>
+                <div class="mood-option" data-mood="sad" onclick="selectMood('sad', '😢')">
+                    <span class="mood-emoji">😢</span>
+                    <span class="mood-label">Sad</span>
+                </div>
+                <div class="mood-option" data-mood="anxious" onclick="selectMood('anxious', '😰')">
+                    <span class="mood-emoji">😰</span>
+                    <span class="mood-label">Anxious</span>
+                </div>
+                <div class="mood-option" data-mood="stressed" onclick="selectMood('stressed', '😤')">
+                    <span class="mood-emoji">😤</span>
+                    <span class="mood-label">Stressed</span>
+                </div>
+            </div>
+            <div class="mood-note">
+                <label for="moodNote">Add a note (optional)</label>
+                <textarea id="moodNote" placeholder="How was your day? What made you feel this way?"></textarea>
+            </div>
+            <button class="btn btn-primary btn-full" id="saveMoodBtn" onclick="saveMood()" disabled>Save Mood</button>
+        </div>
+    </div>
+
+    <!-- Mood History -->
+    <div class="mood-history hidden" id="moodHistory">
+        <div class="container">
+            <div class="history-header">
+                <button class="btn btn-back" onclick="hideMoodHistory()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h2>Your Mood History</h2>
+            </div>
+            <div class="history-filters">
+                <button class="filter-btn active" onclick="filterHistory('all')">All Time</button>
+                <button class="filter-btn" onclick="filterHistory('week')">This Week</button>
+                <button class="filter-btn" onclick="filterHistory('month')">This Month</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- Mood entries will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <span>MindCare Assistant</span>
+            <button class="chatbot-close" onclick="toggleChatbot()">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <span class="message-text">Hi! I'm here to support you. How can I help you today?</span>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Floating Chatbot Button -->
+    <button class="chatbot-fab" onclick="toggleChatbot()">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Success Message -->
+    <div class="toast hidden" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
